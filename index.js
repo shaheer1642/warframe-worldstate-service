@@ -3,8 +3,19 @@ exports.handler = async (event) => {
         console.log('function called')
         const WorldStateParser = (await import('warframe-worldstate-parser')).default
         console.log('library imported')
-        const worldstateData = await fetch('https://content.warframe.com/dynamic/worldState.php').then((data) => data.text());
+        // const worldstateData = await fetch('https://content.warframe.com/dynamic/worldState.php')
+        const res = await fetch('https://content.warframe.com/dynamic/worldState.php');
         console.log('got response from api')
+
+        if (!res.ok) {
+            throw new Error(`HTTP ${res.status}`);
+        }
+
+        const worldstateData = await res.text();
+
+        if (!worldstateData || worldstateData.length < 10) {
+            throw new Error('Empty or invalid worldstate response');
+        }
 
         const ws = new WorldStateParser(worldstateData);
 
