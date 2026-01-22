@@ -21,7 +21,7 @@ jobs:
         run: npm ci
 
       - name: Zip Lambda
-        run: zip -r lambda.zip
+        run: zip -r lambda.zip .
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
